@@ -1,58 +1,89 @@
-.App {
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 20px;
-  background-color: #f0f2f5;
-  min-height: 100vh;
+:root {
+  --ipl-blue: #060816;
+  --ipl-gold: #efb946;
+  --glass: rgba(255, 255, 255, 0.05);
+  --row-hover: rgba(239, 185, 70, 0.1);
 }
 
-h1 {
-  color: #333;
-  margin-bottom: 20px;
+body {
+  background-color: var(--ipl-blue);
+  background-image: radial-gradient(circle at 50% -20%, #1a237e, #060816);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  margin: 0;
+  padding: 40px 20px;
 }
 
 .table-container {
-  overflow-x: auto;
+  max-width: 1000px;
   margin: 0 auto;
-  max-width: 900px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-  background-color: white;
-  border-radius: 8px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.table-header {
+  padding: 25px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  margin: 0;
+  color: var(--ipl-gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 600px;
+  text-align: center;
 }
 
 thead {
-  background-color: #004ba0; 
-  color: white;
+  background: rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 th, td {
-  padding: 12px 15px;
+  padding: 18px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th { color: var(--ipl-gold); font-size: 0.9rem; }
+
+tbody tr { transition: 0.3s; }
+tbody tr:hover { background: var(--row-hover); }
+
+tbody tr:nth-child(-n+6) {
+  border-left: 4px solid #4caf50;
+}
+
+.team-name {
+  text-align: left;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rank {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  background: var(--glass);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  line-height: 25px;
   text-align: center;
-  border-bottom: 1px solid #dddddd;
 }
 
-th {
-  text-transform: uppercase;
-  font-size: 14px;
-  letter-spacing: 0.05em;
-}
-
-tr:nth-of-type(even) {
-  background-color: #f3f3f3;
-}
-
-tr:hover {
-  background-color: #e6f7ff;
-  transition: background-color 0.2s ease;
-}
-
-td {
-  font-size: 14px;
-  color: #333;
-}
+.pts { color: var(--ipl-gold); font-weight: bold; font-size: 1.2rem; }

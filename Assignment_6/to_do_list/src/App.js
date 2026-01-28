@@ -1,75 +1,96 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  // 1. Initialize state with data from LocalStorage
+  const [tasks, setTasks] = useState(() => {
+    const savedTasks = localStorage.getItem('sentinel_tasks');
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
   const [inputValue, setInputValue] = useState('');
+
+  // 2. Sync with LocalStorage whenever tasks change
+  useEffect(() => {
+    localStorage.setItem('sentinel_tasks', JSON.stringify(tasks));
+  }, [tasks]);
 
   const handleAdd = () => {
     if (!inputValue.trim()) return;
 
     const newTask = {
-      id: Date.now(),
-      text: inputValue.trim()
+      id: crypto.randomUUID(), // More modern than Date.now()
+      text: inputValue.trim(),
+      isCompleted: false,      // New property for completion logic
+      createdAt: new Date().toISOString()
     };
 
-    setTasks([...tasks, newTask]);
+    setTasks([newTask, ...tasks]); // Adds new tasks to the TOP
     setInputValue('');
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleAdd();
-    }
+  const toggleComplete = (id) => {
+    setTasks(tasks.map(task => 
+      task.id === id ? { ...task, isCompleted: !task.isCompleted } : task
+    ));
   };
 
   const handleDelete = (idToDelete) => {
+    // Add a subtle confirmation for UX
     setTasks(tasks.filter((task) => task.id !== idToDelete));
   };
 
-  const sortedTasks = [...tasks].sort((a, b) => 
-    a.text.localeCompare(b.text)
-  );
-
   return (
     <div className="container">
-      <h2 className="header">My Todo List</h2>
+      <header className="header">
+        <h2>Aetheria Tasks</h2>
+        <p className="task-count">
+          {tasks.filter(t => !t.isCompleted).length} Pending Operations
+        </p>
+      </header>
 
       <div className="inputGroup">
         <input
           type="text"
           className="input"
-          placeholder="Add a new task..."
+          placeholder="Deploy new task..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={handleKeyDown}
+          onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
         />
         <button 
           className="addButton" 
           onClick={handleAdd}
           disabled={!inputValue.trim()}
         >
-          Add
+          Deploy
         </button>
       </div>
 
-      <ul className="list">
-        {sortedTasks.length > 0 ? (
-          sortedTasks.map((task) => (
-            <li key={task.id} className="listItem">
-              <span className="taskText">{task.text}</span>
+      <div className="list">
+        {tasks.length > 0 ? (
+          tasks.map((task) => (
+            <div key={task.id} className={`listItem ${task.isCompleted ? 'completed' : ''}`}>
+              <div className="task-content" onClick={() => toggleComplete(task.id)}>
+                <div className="checkbox">
+                  {task.isCompleted && "✓"}
+                </div>
+                <span className="taskText">{task.text}</span>
+              </div>
+              
               <button
                 className="deleteButton"
                 onClick={() => handleDelete(task.id)}
               >
-                Delete
+                Clear
               </button>
-            </li>
+            </div>
           ))
         ) : (
-          <p className="emptyState">No tasks yet!</p>
+          <div className="emptyState">
+            <p>System Idle. No active tasks detected.</p>
+          </div>
         )}
-      </ul>
+      </div>
     </div>
   );
 }

@@ -1,123 +1,123 @@
+:root {
+  --primary: #00d2ff;
+  --secondary: #3a7bd5;
+  --bg-dark: #0f172a;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-dim: #94a3b8;
+}
 
 .App {
   text-align: center;
-  background-color: #282c34;
+  background: radial-gradient(circle at top right, #1e293b, var(--bg-dark));
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: white;
 }
 
+/* Glassmorphism Card Effect */
 .calculator-card {
-  background-color: #3b4049;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  width: 350px;
-  transition: transform 0.3s ease;
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 35px;
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 320px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .calculator-card:hover {
-  transform: translateY(-5px);
+  border-color: rgba(0, 210, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
 }
 
 h3 {
-  color: #61dafb;
-  margin-bottom: 30px;
-  font-size: 24px;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--primary);
+  margin-bottom: 25px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 2px;
 }
 
-
+/* Styled Input Fields */
 .input-group {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 25px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .calc-input {
-  width: 45%;
-  padding: 15px;
-  border: 2px solid #282c34;
-  background-color: #21252b;
-  color: white;
-  border-radius: 10px;
-  font-size: 18px;
+  width: 100%;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  border-radius: 16px;
+  font-size: 20px;
+  transition: 0.3s;
   text-align: center;
-  transition: border-color 0.3s;
-  outline: none;
 }
 
 .calc-input:focus {
-  border-color: #61dafb;
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.4);
 }
 
+/* Rounded Action Buttons */
 .button-group {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  grid-template-columns: repeat(4, 1fr); /* Compact 4-column layout */
+  gap: 10px;
   margin-bottom: 25px;
 }
 
 .calc-btn {
-  padding: 15px;
-  font-size: 18px;
-  font-weight: bold;
+  aspect-ratio: 1/1; /* Makes buttons perfectly square/round */
+  font-size: 22px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   color: white;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s;
 }
 
-.calc-btn:active {
-  transform: scale(0.95);
+.calc-btn:hover {
+  background: var(--primary);
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
 }
 
-.btn-add {
-  background-color: #4caf50; 
-}
-.btn-add:hover { background-color: #45a049; }
-
-.btn-sub {
-  background-color: #f44336; 
-}
-.btn-sub:hover { background-color: #d32f2f; }
-
-.btn-mul {
-  background-color: #ff9800; 
-}
-.btn-mul:hover { background-color: #f57c00; }
-
-.btn-div {
-  background-color: #2196f3; 
-}
-.btn-div:hover { background-color: #1976d2; }
-
+/* Floating Result Box */
 .result-box {
-  background-color: #21252b;
-  padding: 20px;
-  border-radius: 10px;
-  border: 1px solid #444;
-  min-height: 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  text-align: right; /* Professional calculator alignment */
 }
 
 .result-label {
-  color: #aaa;
-  font-size: 14px;
-  margin-bottom: 5px;
+  display: block;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
 }
 
 .result-value {
-  color: #61dafb;
-  font-size: 28px;
-  font-weight: bold;
+  color: #fff;
+  font-size: 32px;
+  font-family: 'Courier New', monospace; /* Digital feel */
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
 }

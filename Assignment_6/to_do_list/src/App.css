@@ -1,65 +1,99 @@
-/* App.module.css */
+/* App.module.css - Obsidian Core Edition */
+:root {
+  --neon: #bc13fe;        /* Electric Violet */
+  --neon-glow: rgba(188, 19, 254, 0.3);
+  --void: #000000;        /* Pure Black */
+  --deep-gray: #0d0d0d;
+  --panel: #141414;
+  --border-dim: #222222;
+  --text-high: #ffffff;
+  --text-low: #555555;
+}
+
 .container {
-  max-width: 500px;
-  margin: 50px auto;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  padding: 30px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 450px;
+  margin: 80px auto;
+  background-color: var(--void);
+  /* Cyber-grid background */
+  background-image: 
+    linear-gradient(var(--border-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+  background-size: 30px 30px;
+  
+  border: 1px solid var(--neon);
+  border-radius: 4px; /* Sharper corners for a brutalist feel */
+  padding: 50px;
+  box-shadow: 0 0 20px var(--neon-glow), inset 0 0 10px rgba(0,0,0,1);
+  font-family: 'Courier New', Courier, monospace;
 }
 
 .header {
+  position: relative;
+  color: var(--text-high);
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 40px;
   text-align: center;
-  color: #333;
-  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+/* Moving scan-line effect */
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--neon-glow), transparent);
+  animation: scan 3s linear infinite;
 }
 
 .inputGroup {
   display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
+  background: var(--deep-gray);
+  border: 1px solid var(--text-low);
+  padding: 5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.inputGroup:focus-within {
+  border-color: var(--neon);
+  box-shadow: 0 0 15px var(--neon-glow);
 }
 
 .input {
   flex-grow: 1;
-  padding: 12px 15px;
-  font-size: 16px;
-  border: 2px solid #ddd;
-  border-radius: 8px;
+  background: transparent;
+  border: none;
+  padding: 15px;
+  color: var(--neon);
+  font-family: inherit;
   outline: none;
-  transition: border-color 0.3s;
 }
 
-.input:focus {
-  border-color: #6c5ce7;
+.input::placeholder {
+  color: var(--text-low);
 }
 
 .addButton {
-  padding: 12px 25px;
-  background-color: #6c5ce7;
-  color: white;
+  background-color: var(--neon);
+  color: #fff;
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  padding: 0 25px;
+  font-weight: bold;
   cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.2s;
+  text-transform: uppercase;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); /* Angled button edges */
 }
 
-.addButton:hover {
-  background-color: #5b4cc4;
-}
-
-.addButton:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
+.addButton:hover:not(:disabled) {
+  background-color: #d147ff;
+  filter: brightness(1.2);
 }
 
 .list {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+  margin-top: 40px;
 }
 
 .listItem {
@@ -67,42 +101,46 @@
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  border-bottom: 1px solid #f0f0f0;
-  animation: fadeIn 0.3s ease-in;
+  margin-bottom: 10px;
+  background: var(--panel);
+  border-left: 4px solid var(--text-low);
+  transition: 0.3s;
 }
 
-.listItem:last-child {
-  border-bottom: none;
+.listItem:hover {
+  border-left: 4px solid var(--neon);
+  background: #1a1a1a;
+  transform: scale(1.02);
 }
 
 .taskText {
-  font-size: 18px;
-  color: #2d3436;
+  color: var(--text-high);
+  font-size: 0.9rem;
 }
 
 .deleteButton {
-  background-color: #ff7675;
-  color: white;
+  background: transparent;
+  color: var(--text-low);
   border: none;
-  padding: 8px 12px;
-  border-radius: 6px;
+  font-size: 0.7rem;
   cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.2s;
+  text-decoration: underline;
 }
 
 .deleteButton:hover {
-  background-color: #d63031;
+  color: #ff0055;
 }
 
-.emptyState {
-  text-align: center;
-  color: #aaa;
-  font-style: italic;
-  margin-top: 20px;
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
 }

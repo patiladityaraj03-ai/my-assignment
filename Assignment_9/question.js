@@ -1,98 +1,72 @@
-// 1. Variable Declaration and Scope Differences
-function variableScope() {
-    var x = "function scope"; 
-    let y = "block scope";
-    const z = "block scope constant";
-}
-console.log("question 1:")
-console.log("var is function-scoped, let and const are block-scoped. const cannot be reassigned.");
+const formatUser = (name, role) => `User: ${name} | Permission: ${role}`;
+
+console.log("Question 1:");
+console.log(formatUser("Alice", "Admin"));
 console.log(" ");
 
-// 2. Fruits Array and Return Second Element
-const fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
-console.log("question 2:")
-console.log(fruits[1]);
+const colors = ["Red", "Green", "Blue", "Yellow"];
+const [firstColor, secondColor] = colors;
+
+console.log("Question 2:");
+console.log(firstColor, secondColor); 
 console.log(" ");
 
+const primary = [1, 2, 3];
+const secondary = [4, 5, 6];
+const combined = [...primary, ...secondary];
 
-// 3. Push and Pop
-function pushAndPop(arr) {
-    arr.push("new element");
-    arr.pop();
-    return arr;
-}
-console.log("question 3:")
-console.log(pushAndPop([1, 2, 3]));
+console.log("Question 3:");
+console.log(combined);
 console.log(" ");
 
-// 4. Map to Square Numbers
-const numbers = [1, 2, 3, 4, 5];
+const scores = [10, 22, 29, 33, 40];
+const firstHighValue = scores.find(num => num > 25);
 
-function squareNumbers(arr) {
-    return arr.map(num => num * num);
-}
-console.log("question 4:")
-console.log(squareNumbers(numbers));
+console.log("Question 4:");
+console.log(firstHighValue); 
 console.log(" ");
 
+const inventory = [5, 10, -2, 8];
+const hasNegative = inventory.some(num => num < 0);
 
-// 5. Filter Odd Numbers
-function getOddNumbers(arr) {
-    return arr.filter(num => num % 2 !== 0);
-}
-console.log("question 5:")
-console.log(getOddNumbers(numbers));
+console.log("Question 5:");
+console.log("Has negative numbers:", hasNegative);
 console.log(" ");
 
-// 6. Person Object and Greeting
-const person = {
-    name: "John",
-    age: 30,
-    occupation: "Developer"
-};
+const book = { title: "The Hobbit", author: "J.R.R. Tolkien", year: 1937 };
+const { title, author } = book;
 
-function greetPerson() {
-    console.log(`Hello, I am ${person.name}, a ${person.age}-year-old ${person.occupation}.`);
-}
-console.log("question 6:")
-greetPerson();
+console.log("Question 6:");
+console.log(`${title} was written by ${author}`);
 console.log(" ");
 
+const status = "Active";
+const id = 101;
+const session = { status, id }; 
 
-// 7. Area of Rectangle
-function getArea(rect) {
-    return rect.width * rect.height;
-}
-console.log("question 7:");
-const rectangle = { width: 10, height: 5 };
-console.log(getArea(rectangle)); 
-console.log(" ");   
-
-// 8. Object Keys
-function getObjectKeys(obj) {
-    return Object.keys(obj);
-}
-console.log("question 8:");
-console.log(getObjectKeys(person));
+console.log("Question 7:");
+console.log(session);
 console.log(" ");
 
+const prices = [45, 10, 100, 25];
+const sortedPrices = [...prices].sort((a, b) => b - a);
 
-// 9. Merge Objects
-function mergeObjects(obj1, obj2) {
-    return Object.assign({}, obj1, obj2);
-}
-console.log("question 9:");
-const objA = { a: 1, b: 2 };
-const objB = { b: 3, c: 4 };
-console.log(mergeObjects(objA, objB));
+console.log("Question 8:");
+console.log(sortedPrices);
 console.log(" ");
 
-// 10. Reduce to Sum
-const numberArray = [10, 20, 30, 40];
+const car = { make: "Tesla", model: "Model 3" };
+const entries = Object.entries(car);
 
-function sumNumbers(arr) {
-    return arr.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+console.log("Question 9:");
+console.log(entries); 
+console.log(" ");
+
+function welcome(user = "Guest") {
+    return `Welcome back, ${user}!`;
 }
-console.log("question 10:");
-console.log(sumNumbers(numberArray));   
-console.log(" "); 
+
+console.log("Question 10:");
+console.log(welcome("Bob"));
+console.log(welcome()); 
+console.log(" ");

@@ -3,139 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Styler</title>
+    <title>Aetheria | Typographic Lab</title>
     <style>
-        .text-here {
-            font-size: 55px;
-            font-family: sans-serif;
-            color: black;
-            text-decoration: none;
-            font-style: normal;
-            font-weight: normal;
-            line-height: normal;
-            text-align: left;
-            letter-spacing: normal;
-            word-spacing: normal;
-            border: 1px solid #ccc;
-            padding: 20px;
-            margin-bottom: 20px;
+        :root {
+            --accent: #6c5ce7;
+            --bg: #0f0f12;
+            --card: #1e1e24;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-        
-        .stylebt {
-            padding: 5px 10px;
-            cursor: pointer;
-            margin-right: 5px;
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
         }
 
-        #css-props {
-            background-color: #f4f4f4;
+        /* Preview Display */
+        .preview-box {
+            width: 100%;
+            max-width: 800px;
+            min-height: 200px;
+            background: white;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.2s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Control Panel */
+        .controls {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .control-group { display: flex; flex-direction: column; gap: 8px; }
+
+        label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+
+        input[type="range"], input[type="color"], select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            background: #2d2d35;
+            color: white;
+        }
+
+        .button-row { grid-column: span 2; display: flex; gap: 10px; }
+
+        .btn {
+            flex: 1;
             padding: 10px;
-            border: 1px solid #ddd;
-            font-family: monospace;
-            min-height: 20px;
+            border: 1px solid #444;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn.active { background: var(--accent); border-color: var(--accent); }
+
+        /* Output Box */
+        .css-output {
+            grid-column: span 2;
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #00ffcc;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        #copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            font-size: 10px;
+            background: #333;
+            border: none;
+            color: white;
+            padding: 5px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-    <div class='text-here' id='text-container'>This is some example text</div>
+    <h2 style="margin-bottom: 30px; letter-spacing: 3px;">TYPOGRAPHIC LAB</h2>
 
-    <label>Color: </label>
-    <input type="text" id="colorbox" placeholder="e.g. red, blue, #123456">
-    <button id="colorchange">Change Colour</button>
+    <div class="preview-box" id="display">
+        Design is intelligence made visible.
+    </div>
 
-    <br><br>
+    <div class="controls">
+        <div class="control-group">
+            <label>Text Color</label>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+        <div class="control-group">
+            <label>Font Size (<span id="sizeVal">55</span>px)</label>
+            <input type="range" id="sizeSlide" min="12" max="150" value="55">
+        </div>
 
-    <label>Font Size: </label>
-    <input type="range" id="fontsize" min="10" max="100" value="55">
-    
-    <br><br>
+        <div class="control-group">
+            <label>Font Family</label>
+            <select id="fontSelect">
+                <option value="serif">Classic Serif</option>
+                <option value="sans-serif">Modern Sans</option>
+                <option value="monospace">System Code</option>
+                <option value="cursive">Artistic Cursive</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Letter Spacing</label>
+            <input type="range" id="spacingSlide" min="-5" max="20" value="0">
+        </div>
 
-    <button id="italic" class="stylebt">Italics</button>
-    <button id="underline" class="stylebt">Underline</button>
-    <button id="bold" class="stylebt">Bold</button>
+        <div class="button-row">
+            <button class="btn" onclick="toggleStyle(this, 'fontWeight', 'bold')">Bold</button>
+            <button class="btn" onclick="toggleStyle(this, 'fontStyle', 'italic')">Italic</button>
+            <button class="btn" onclick="toggleStyle(this, 'textDecoration', 'underline')">Underline</button>
+        </div>
 
-    <br><br>
-
-    <label>Font Family: </label>
-    <select id="list">
-        <option value="serif">Serif</option>
-        <option value="sans-serif" selected>Sans-Serif</option>
-        <option value="monospace">Monospace</option>
-        <option value="cursive">Cursive</option>
-        <option value="fantasy">Fantasy</option>
-    </select>
-
-    <br><br>
-
-    <button id="getstyle">Get CSS</button>
-
-    <br><br>
-    <p id="css-props"></p>
+        <div class="css-output">
+            <button id="copy-btn" onclick="copyCSS()">COPY</button>
+            <code id="cssCode">/* Style properties will appear here */</code>
+        </div>
+    </div>
 
     <script>
-        const textContainer = document.getElementById('text-container');
-        const colorBox = document.getElementById('colorbox');
-        const colorBtn = document.getElementById('colorchange');
-        const fontSizeSlider = document.getElementById('fontsize');
-        const italicBtn = document.getElementById('italic');
-        const underlineBtn = document.getElementById('underline');
-        const boldBtn = document.getElementById('bold');
-        const fontList = document.getElementById('list');
-        const getStyleBtn = document.getElementById('getstyle');
-        const cssProps = document.getElementById('css-props');
+        const display = document.getElementById('display');
+        const cssCode = document.getElementById('cssCode');
 
-        colorBtn.addEventListener('click', function() {
-            textContainer.style.color = colorBox.value;
+        // Initial Setup and Event Listeners
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', updateStyles);
         });
 
-        fontSizeSlider.addEventListener('input', function() {
-            textContainer.style.fontSize = fontSizeSlider.value + 'px';
-        });
-        italicBtn.addEventListener('click', function() {
-            if (textContainer.style.fontStyle === 'italic') {
-                textContainer.style.fontStyle = 'normal';
+        function updateStyles() {
+            const color = document.getElementById('colorPicker').value;
+            const size = document.getElementById('sizeSlide').value;
+            const font = document.getElementById('fontSelect').value;
+            const spacing = document.getElementById('spacingSlide').value;
+
+            display.style.color = color;
+            display.style.fontSize = size + 'px';
+            display.style.fontFamily = font;
+            display.style.letterSpacing = spacing + 'px';
+            
+            document.getElementById('sizeVal').innerText = size;
+            generateCSS();
+        }
+
+        function toggleStyle(btn, prop, value) {
+            btn.classList.toggle('active');
+            const isActive = btn.classList.contains('active');
+            
+            if (prop === 'textDecoration') {
+                display.style[prop] = isActive ? value : 'none';
+            } else if (prop === 'fontWeight') {
+                display.style[prop] = isActive ? value : 'normal';
             } else {
-                textContainer.style.fontStyle = 'italic';
+                display.style[prop] = isActive ? value : 'normal';
             }
-        });
+            generateCSS();
+        }
 
-        underlineBtn.addEventListener('click', function() {
-            if (textContainer.style.textDecoration === 'underline') {
-                textContainer.style.textDecoration = 'none';
-            } else {
-                textContainer.style.textDecoration = 'underline';
-            }
-        });
+        function generateCSS() {
+            const s = display.style;
+            const output = `.text-style {
+    color: ${s.color || '#000000'};
+    font-size: ${s.fontSize || '55px'};
+    font-family: ${s.fontFamily || 'sans-serif'};
+    font-weight: ${s.fontWeight || 'normal'};
+    font-style: ${s.fontStyle || 'normal'};
+    text-decoration: ${s.textDecoration || 'none'};
+    letter-spacing: ${s.letterSpacing || '0px'};
+}`;
+            cssCode.innerText = output;
+        }
 
-        boldBtn.addEventListener('click', function() {
-            if (textContainer.style.fontWeight === 'bold') {
-                textContainer.style.fontWeight = 'normal';
-            } else {
-                textContainer.style.fontWeight = 'bold';
-            }
-        });
+        function copyCSS() {
+            navigator.clipboard.writeText(cssCode.innerText);
+            alert("CSS Copied to Clipboard!");
+        }
 
-        fontList.addEventListener('change', function() {
-            textContainer.style.fontFamily = fontList.value;
-        });
-
-        getStyleBtn.addEventListener('click', function() {
-            const color = textContainer.style.color || "black";
-            const fontSize = textContainer.style.fontSize || "55px";
-            const fontFamily = textContainer.style.fontFamily || "sans-serif";
-            const textDecoration = textContainer.style.textDecoration || "none";
-            const fontStyle = textContainer.style.fontStyle || "normal";
-            const fontWeight = textContainer.style.fontWeight || "normal";
-            const cssString = `color: ${color}; font-size: ${fontSize}; font-family: ${fontFamily}; text-decoration: ${textDecoration}; font-style: ${fontStyle}; font-weight: ${fontWeight};`;
-
-            cssProps.textContent = cssString;
-        });
+        // Initialize
+        updateStyles();
     </script>
 </body>
 </html>

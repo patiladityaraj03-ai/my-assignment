@@ -3,52 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toggle Visibility</title>
+    <title>Aetheria | Content Toggle</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            text-align: center;
+        :root {
+            --primary-glow: #00f2ff;
+            --bg-dark: #0a0a0b;
+            --glass: rgba(255, 255, 255, 0.05);
         }
-        
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            background-color: #007BFF;
+
+        body {
+            background-color: var(--bg-dark);
             color: white;
-            border: none;
-            border-radius: 5px;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* The Animated Paragraph */
+        #dynamic-content {
+            font-size: 20px;
+            color: var(--primary-glow);
+            margin: 30px 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hidden State Class */
+        .hidden {
+            opacity: 0 !important;
+            transform: translateY(-20px) !important;
+            pointer-events: none;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            background: transparent;
+            color: white;
+            border: 1px solid var(--primary-glow);
+            border-radius: 50px;
+            transition: 0.3s;
         }
 
         button:hover {
-            background-color: #0056b3;
-        }
-
-        #useless-paragraph {
-            font-size: 18px;
-            color: #333;
-            margin: 20px 0;
+            background: var(--primary-glow);
+            color: black;
+            box-shadow: 0 0 20px var(--primary-glow);
         }
     </style>
 </head>
 <body>
 
-    <h1>I am a headline made with HTML</h1>
-    <br />
-    <p id="useless-paragraph">Useless paragraph.</p>
-    <br />
-    <button onclick="toggleVisibility()">Toggle Button</button>
+    <div class="container">
+        <h1>SYSTEM INTERFACE</h1>
+        
+        <p id="dynamic-content">Secure encrypted data stream active...</p>
+        
+        <button id="toggleBtn" onclick="handleToggle()">Hide Transmission</button>
+    </div>
 
     <script>
-        function toggleVisibility() {
-            const paragraph = document.getElementById("useless-paragraph");
-            
-           
-            if (paragraph.style.display === "none") {
-                paragraph.style.display = "block";
+        function handleToggle() {
+            const content = document.getElementById("dynamic-content");
+            const btn = document.getElementById("toggleBtn");
+
+            // Check if hidden
+            if (content.classList.contains("hidden")) {
+                content.classList.remove("hidden");
+                btn.innerText = "Hide Transmission";
+                btn.style.borderColor = "#00f2ff";
             } else {
-                paragraph.style.display = "none";
+                content.classList.add("hidden");
+                btn.innerText = "Show Transmission";
+                btn.style.borderColor = "#ff007a"; // Changes border to pink when hidden
             }
         }
     </script>

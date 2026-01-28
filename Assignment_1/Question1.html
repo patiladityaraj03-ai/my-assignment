@@ -1,110 +1,125 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>HashedBit Assignment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERIA Tech | Royal Edition</title>
     <link rel="stylesheet" href="style.css">
-</head>
 </head>
 <body>
 
     <header>
-        <div class="logo">HashedBit</div>
-        <div class="social-links">
-            <a href="mailto:info@hashedbit.com">Email</a>
-            <a href="https://www.hashedbit.com">Website</a>
-            <a href="https://www.linkedin.com/company/hashedbit-innovations/">LinkedIn</a>
+        <div class="logo">AETHERIA<span>•</span>TECH</div>
+        <div class="header-right">
+            <div class="social-links">
+                <a href="mailto:aetheriatech@gmail.com">INQUIRIES</a>
+            </div>
+            <a href="#" class="launch-btn">ENTER STUDIO</a>
         </div>
     </header>
 
-    <nav>
-        <a onclick="showSection('home')">Home</a>
-        <a onclick="showSection('about')">About</a>
-        <a onclick="showSection('services')">Services</a>
-        <a onclick="showSection('contact')">Contact</a>
+    <nav id="main-nav">
+        <a onclick="showSection('home')" class="nav-link active">Welcome</a>
+        <a onclick="showSection('about')" class="nav-link">The Vision</a>
+        <a onclick="showSection('services')" class="nav-link">Excellence</a>
+        <a onclick="showSection('contact')" class="nav-link">Reach Out</a>
     </nav>
 
     <div class="container_main">
         <aside>
-            <h3>Latest Updates</h3>
-            <p>Welcome to our new website layout. Check out the services section for more details.</p>
-            <br>
-            <h3>Quick Links</h3>
-            <ul>
-                <li>Dashboard</li>
-                <li>Support</li>
-                <li>FAQ</li>
-            </ul>
+            <div class="glass-card status-box">
+                <h3>VITAL STATUS</h3>
+                <div class="pulse-wrapper">
+                    <span class="pulse-dot"></span>
+                    <p class="status-text">SYSTEM ACTIVE</p>
+                </div>
+                <p class="sub-text">Establishing digital presence with surgical precision.</p>
+            </div>
+            
+            <div class="glass-card quick-links">
+                <h3>ARCHIVES</h3>
+                <ul>
+                    <li><a href="#">Private Portal</a></li>
+                    <li><a href="#">Master Ledger</a></li>
+                    <li><a href="#">Source Assets</a></li>
+                </ul>
+            </div>
         </aside>
 
-        <div class="content-wrapper">
-            <main>
-                <div id="home" class="content-section" style="display: block;">
-                    <h2>Welcome to HashedBit</h2>
-                    <p>We are dedicated to shaping the future of technology through education and innovation.</p>
-                    <p>Explore our services or contact us to learn more about our internship programs.</p>
-                </div>
+        <main class="content-wrapper">
+            <section id="home" class="content-section">
+                <h2 class="neon-text">Engineering <br>the Future</h2>
+                <p class="hero-p">Experience the intersection of high-performance architecture and bespoke digital design.</p>
+            </section>
 
-                <div id="about" class="content-section">
-                    <h2>About HashedBit</h2>
-                    <p>HashedBit Innovations is a leading ed-tech company focused on upskilling students and professionals in the latest technologies.</p>
-                    <p>Our mission is to bridge the gap between academia and industry by providing high-quality training, mentorship, and real-world project experience.</p>
-                    <p>We believe in "Learning by Doing" and offer extensive internship programs to help aspiring developers kickstart their careers.</p>
-                </div>
-                <div id="services" class="services-container" style="display: none;">
-                    <div class="card">
-                    
-                     <img src="Gemini_Generated_Image_61ta3n61ta3n61ta.png" alt="Service 1">
-                    <h3>Web Design</h3>
-                    <p>We create beautiful and responsive designs that look great on all devices.</p>
-                </div>
+            <section id="about" class="content-section" style="display: none;">
+                <h2 class="neon-text-pink">Our Vision</h2>
+                <p class="hero-p">Bridging the gap between standard code and digital artistry. We create tools for the next generation of innovators.</p>
+            </section>
 
+            <section id="services" class="services-grid" style="display: none;">
                 <div class="card">
-                   <img src="Gemini_Generated_Image_uh4f3kuh4f3kuh4f (1).png" alt="Service 3">
-                     <h3>Development</h3>
-                    <p>Robust coding practices to ensure your website runs smoothly and fast.</p>
-                </div>
-
-                <div class="card">
-                    
-                    <img src="Gemini_Generated_Image_uh4f3kuh4f3kuh4f.png" alt="Service 3">
-                <h3>Marketing</h3>
-                    <p>Strategies to grow your audience and reach more customers online.</p>
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400" alt="Interface">
                     </div>
+                    <h3>Interface Design</h3>
+                    <p>Bespoke aesthetics tailored for the modern era.</p>
                 </div>
 
-              
-                <div id="contact" class="content-section">
-                    <h2>Contact Us</h2>
-                    <p><strong>Company Name:</strong> HashedBit Innovations</p>
-                    <p><strong>Address:</strong> Pune, Maharashtra, India</p>
-                    <p><strong>Email:</strong> info@hashedbit.com</p>
-                    <p><strong>Phone:</strong> +91 12345 67890</p>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400" alt="Architecture">
+                    </div>
+                    <h3>Architecture</h3>
+                    <p>Rigorous backend systems built for ultimate stability.</p>
                 </div>
-            </main>
-        </div>
+
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400" alt="Growth">
+                    </div>
+                    <h3>Growth</h3>
+                    <p>Elevating your brand through strategic digital mastery.</p>
+                </div>
+            </section>
+
+            <section id="contact" class="content-section" style="display: none;">
+                <h2 class="neon-text">Connect</h2>
+                <div class="contact-info">
+                    <p>PUNE  / MAHARASHTRA / INDIA</p>
+                    <p class="email-display">aetheriatech@gmail.com</p>
+                </div>
+            </section>
+        </main>
     </div>
 
     <footer>
-        <p>&copy; 2026 HashedBit Intern Assignment. All rights reserved.</p>
+        <p>&copy; 2026 AETHERIA TECH STUDIO. CURATED FOR EXCELLENCE.</p>
     </footer>
 
     <script>
         function showSection(sectionId) {
-            document.getElementById('home').style.display = 'none';
-            document.getElementById('about').style.display = 'none';
-            document.getElementById('services').style.display = 'none';
-            document.getElementById('contact').style.display = 'none';
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section, .services-grid');
+            sections.forEach(s => s.style.display = 'none');
 
-    
-            var selectedSection = document.getElementById(sectionId);
-            
+            // Show selected section
+            const selected = document.getElementById(sectionId);
             if (sectionId === 'services') {
-                selectedSection.style.display = 'flex'; 
+                selected.style.display = 'grid'; 
             } else {
-                selectedSection.style.display = 'block';
+                selected.style.display = 'block';
             }
+
+            // Update Active Nav Link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.textContent.toLowerCase().includes(sectionId.substring(0,3))) {
+                    link.classList.add('active');
+                }
+            });
         }
     </script>
-
 </body>
 </html>
